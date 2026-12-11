@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aaja — Bikram Sambat calendar for iPhone</title>
+    <meta name="description"
+          content="Aaja puts the Bikram Sambat calendar on your iPhone. See today’s date in BS and AD, browse the month, and always know what day it is back home.">
+    <meta property="og:title" content="Aaja — Today, the Nepali way.">
+    <meta property="og:description"
+          content="Bikram Sambat dates at a glance, BS and AD side by side, and a month view that feels just like your iPhone calendar.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ECEAFB" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#18133D" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="aaja-icon.png">
+    <link rel="apple-touch-icon" href="aaja-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+
+    <!-- Tailwind CSS v4 (browser build). For production, compile with the Tailwind CLI instead; see the note at the end of this file. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-brand: #432DD7;      /* Aaja accent (light) */
+            --color-brand-dark: #7262E1; /* Aaja accent (dark appearance) */
+            --color-ink: #1F1660;        /* headings, outlines */
+            --color-ink-soft: #3D3680;   /* hero body copy */
+            --color-tint: #ECEAFB;       /* hero + panel background */
+            --color-tint-2: #D9D4F7;     /* floating bar */
+            --color-lilac: #E4E0FF;      /* wordmark on brand */
+            --color-cream: #FBEFC9;      /* warm accent */
+            /* Dark mode */
+            --color-night: #0E0B24;      /* page */
+            --color-night-2: #18133D;    /* hero + panels */
+            --color-night-3: #2A2363;    /* floating bar */
+            --color-lavender: #C9C3F5;   /* soft body copy */
+            --color-brand-light: #A99FF6;/* accent text on dark */
+            --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+            --font-display: "Bricolage Grotesque", "Inter", "Noto Sans Devanagari", sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-white font-sans text-gray-900 antialiased dark:bg-night dark:text-gray-100">
+
+<!-- ============ Hero ============ -->
+<div id="top" class="overflow-hidden bg-tint dark:bg-night-2">
+    <header>
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-6 lg:px-8">
+            <a href="#top"
+               class="font-display text-[34px] leading-none font-extrabold tracking-[-0.04em] text-ink dark:text-white">Aaja</a>
+            <nav aria-label="Main" class="flex flex-wrap items-center gap-6 sm:gap-8">
+                <a href="#features"
+                   class="text-[15px] font-semibold text-ink dark:text-white hover:text-brand dark:hover:text-brand-light">Features</a>
+                <a href="#faq"
+                   class="text-[15px] font-semibold text-ink dark:text-white hover:text-brand dark:hover:text-brand-light">FAQ</a>
+                <a href="#download"
+                   class="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-[15px] font-semibold text-white hover:bg-brand dark:bg-brand-dark dark:hover:bg-brand">Get
+                    the app</a>
+            </nav>
+        </div>
+    </header>
+
+    <section
+            class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-6 pt-12 pb-18 lg:flex-row lg:px-8">
+        <div class="flex w-full max-w-160 flex-col gap-8">
+            <h1 class="font-display text-[clamp(56px,7.4vw,108px)] leading-[0.98] font-extrabold tracking-[-0.045em] text-ink dark:text-white">
+                Today, the Nepali way.</h1>
+            <p class="max-w-135 text-xl leading-[1.55] text-ink-soft dark:text-lavender">Bikram Sambat dates at a
+                glance, BS and AD side by side, and a month view that feels just like your iPhone calendar.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <!-- TODO: replace href with Aaja's App Store URL, and this button with Apple's official badge -->
+                <a href="#"
+                   class="inline-flex min-h-[58px] items-center gap-3 rounded-[14px] border-[1.5px] border-ink dark:border-white px-[22px] text-ink dark:text-white hover:bg-ink dark:hover:bg-white hover:text-white dark:hover:text-ink">
+                    <svg aria-hidden="true" width="34" height="34" viewBox="0 0 41.5 51" fill="currentColor">
+                        <g>
+                            <path d="M40.2,17.4c-3.4,2.1-5.5,5.7-5.5,9.7c0,4.5,2.7,8.6,6.8,10.3c-0.8,2.6-2,5-3.5,7.2c-2.2,3.1-4.5,6.3-7.9,6.3s-4.4-2-8.4-2&#xA;&#x9;&#x9;c-3.9,0-5.3,2.1-8.5,2.1s-5.4-2.9-7.9-6.5C2,39.5,0.1,33.7,0,27.6c0-9.9,6.4-15.2,12.8-15.2c3.4,0,6.2,2.2,8.3,2.2&#xA;&#x9;&#x9;c2,0,5.2-2.3,9-2.3C34.1,12.2,37.9,14.1,40.2,17.4z M28.3,8.1C30,6.1,30.9,3.6,31,1c0-0.3,0-0.7-0.1-1c-2.9,0.3-5.6,1.7-7.5,3.9&#xA;&#x9;&#x9;c-1.7,1.9-2.7,4.3-2.8,6.9c0,0.3,0,0.6,0.1,0.9c0.2,0,0.5,0.1,0.7,0.1C24.1,11.6,26.6,10.2,28.3,8.1z">
+                            </path>
+                        </g>
+                    </svg>
+                    <span class="flex flex-col leading-[1.15]">
+              <span class="text-xs font-medium">Download on the</span>
+              <span class="text-xl font-bold tracking-[-0.01em]">App Store</span>
+            </span>
+                </a>
+                <span class="text-[15px] font-medium text-ink-soft dark:text-lavender">Free · iPhone</span>
+            </div>
+        </div>
+
+        <div class="flex w-full justify-center lg:w-auto lg:flex-[0_1_520px]">
+            <div class="relative h-[700px] w-full max-w-[520px]">
+
+                <!-- Phone: month view (real screenshot) -->
+                <div class="absolute top-10 right-0 z-10 w-[300px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_40px_70px_-30px_rgba(31,22,96,0.55)] sm:right-10">
+                    <picture>
+                        <source srcset="screen-month-dark.png" media="(prefers-color-scheme: dark)">
+                        <img src="screen-month.png"
+                             alt="Aaja’s month view for Mangsir 2083, showing each day’s BS date, AD date and tithi"
+                             width="600" height="1304" class="block h-auto w-full rounded-[42px]">
+                    </picture>
+                </div>
+
+                <!-- App icon -->
+                <img src="aaja-icon.png" alt="Aaja app icon" width="140" height="140"
+                     class="absolute top-[200px] left-0 z-20 size-32 drop-shadow-[0_24px_24px_rgba(31,22,96,0.35)] sm:left-[70px] sm:size-[140px] rounded-4xl">
+
+                <!-- Today pill -->
+                <div aria-hidden="true"
+                     class="absolute top-[435px] -right-3 z-20 flex items-center sm:-right-15 gap-3.5 rounded-full bg-cream py-2.5 pr-6 pl-2.5 shadow-[0_20px_36px_-18px_rgba(31,22,96,0.45)]">
+                    <span class="flex size-12 items-center justify-center rounded-full bg-ink text-[17px] font-bold text-white">२२</span>
+                    <span class="flex flex-col leading-tight">
+              <span class="text-[13px] font-medium text-[#3D3680]">Today</span>
+              <span class="text-lg font-semibold text-[#1F1660]">मङ्गलबार, २२ मंसिर</span>
+            </span>
+                </div>
+
+                <!-- Conversion bar -->
+                <div aria-hidden="true"
+                     class="absolute -right-9 bottom-13 left-10 z-20 flex min-h-[68px] justify-center items-center gap-3.5 rounded-full bg-tint-2 dark:bg-night-3 px-7 whitespace-nowrap text-ink dark:text-white shadow-[0_20px_36px_-18px_rgba(31,22,96,0.4)] sm:left-[120px]">
+                    <span class="text-[17px] font-semibold">5 December 2026</span>
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 4 3 8l4 4"/>
+                        <path d="M3 8h13"/>
+                        <path d="m17 12 4 4-4 4"/>
+                        <path d="M21 16H8"/>
+                    </svg>
+                    <span class="text-[17px] font-semibold">२०८३ मंसिर २२</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ============ Cities strip ============ -->
+<div class="bg-brand">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-2.5 px-6 py-[22px] text-white lg:px-8">
+        <span class="w-full text-center text-base font-bold sm:w-auto">Aaja, wherever home is now</span>
+        <span class="text-[15px] font-medium">Brisbane</span>
+        <span aria-hidden="true" class="size-[5px] rounded-full bg-cream"></span>
+        <span class="text-[15px] font-medium">Sydney</span>
+        <span aria-hidden="true" class="size-[5px] rounded-full bg-cream"></span>
+        <span class="text-[15px] font-medium">London</span>
+        <span aria-hidden="true" class="size-[5px] rounded-full bg-cream"></span>
+        <span class="text-[15px] font-medium">Doha</span>
+        <span aria-hidden="true" class="size-[5px] rounded-full bg-cream"></span>
+        <span class="text-[15px] font-medium">Dubai</span>
+        <span aria-hidden="true" class="size-[5px] rounded-full bg-cream"></span>
+        <span class="text-[15px] font-medium">Seoul</span>
+        <span aria-hidden="true" class="size-[5px] rounded-full bg-cream"></span>
+        <span class="text-[15px] font-medium">Tokyo</span>
+        <span aria-hidden="true" class="size-[5px] rounded-full bg-cream"></span>
+        <span class="text-[15px] font-medium">New York</span>
+    </div>
+</div>
+
+<!-- ============ Features ============ -->
+<section id="features" class="bg-white dark:bg-night">
+    <div class="mx-auto flex max-w-7xl flex-col gap-22 px-6 pt-26 pb-24 lg:px-8">
+        <div class="flex max-w-180 flex-col gap-4">
+            <span class="text-[15px] font-semibold text-brand dark:text-brand-light">Why Aaja</span>
+            <h2 class="font-display text-[clamp(34px,3.6vw,52px)] leading-[1.05] font-extrabold tracking-[-0.04em] text-ink dark:text-white">
+                Everything you need from a Nepali calendar. Nothing you don’t.</h2>
+            <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300">Built for Nepalis living in Australia,
+                the US, the UK, the Gulf, Korea and Japan — anywhere the wall calendar from home isn’t.</p>
+        </div>
+
+        <!-- 01 Today -->
+        <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div class="flex max-w-130 flex-col gap-[18px]">
+                <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light">01 · TODAY</span>
+                <h3 class="font-display text-[clamp(30px,2.8vw,40px)] leading-[1.08] font-extrabold tracking-[-0.035em] text-ink dark:text-white">
+                    Today’s date, the moment you look.</h3>
+                <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300">Open Aaja and the Bikram Sambat date
+                    is front and centre — day, month, year and weekday — with the AD date right underneath. No
+                    converting in your head.</p>
+                <ul class="mt-2 flex flex-col gap-3">
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        BS and AD together, always
+                    </li>
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        Big, clear type you can read at a glance
+                    </li>
+                </ul>
+            </div>
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-6 py-14">
+                <div role="img" aria-label="Aaja’s today screen: 22 Mangsir 2083, Tuesday, 8 December 2026"
+                     class="w-[300px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
+                    <div class="flex h-[580px] flex-col rounded-[42px] bg-white dark:bg-[#1C1C1E] px-[22px] pt-10 pb-6">
+                        <span class="text-[13px] font-semibold text-brand dark:text-brand-light">Today</span>
+                        <span class="mt-5 text-[128px] leading-none font-bold tracking-[-0.02em] text-brand dark:text-brand-light">२२</span>
+                        <span class="mt-2.5 text-[28px] font-bold">मंसिर २०८३</span>
+                        <span class="text-lg text-gray-600 dark:text-gray-300">मंगलबार</span>
+                        <span class="my-5 h-px bg-gray-100 dark:bg-white/10"></span>
+                        <span class="text-[17px] font-semibold">Tuesday, 8 December 2026</span>
+                        <div class="mt-[18px] grid grid-cols-2 gap-2.5">
+                            <div class="flex flex-col gap-1 rounded-[14px] bg-gray-50 dark:bg-white/5 p-3">
+                                <span class="text-[11px] font-semibold tracking-[0.06em] text-gray-500 dark:text-gray-400">BS</span>
+                                <span class="text-[15px] font-semibold">२०८३/०८/२२</span>
+                            </div>
+                            <div class="flex flex-col gap-1 rounded-[14px] bg-gray-50 dark:bg-white/5 p-3">
+                                <span class="text-[11px] font-semibold tracking-[0.06em] text-gray-500 dark:text-gray-400">AD</span>
+                                <span class="text-[15px] font-semibold">2026/12/08</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto flex flex-col gap-2">
+                            <div class="flex justify-between text-xs text-gray-600 dark:text-gray-300">
+                                <span class="font-semibold">मंसिर</span>
+                                <span>Day 22 of 30</span>
+                            </div>
+                            <div class="h-1.5 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10">
+                                <div class="h-1.5 w-[73%] rounded-full bg-brand dark:bg-brand-dark"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 02 Month -->
+        <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div class="flex max-w-130 flex-col gap-[18px] lg:order-last">
+                <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light">02 · MONTH</span>
+                <h3 class="font-display text-[clamp(30px,2.8vw,40px)] leading-[1.08] font-extrabold tracking-[-0.035em] text-ink dark:text-white">
+                    A month view that feels like home.</h3>
+                <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300">Move through the months in a layout
+                    that works just like your iPhone’s Calendar app. Every day carries both its BS and AD date, and
+                    Saturdays stand out the way they do on the wall calendar back home.</p>
+                <ul class="mt-2 flex flex-col gap-3">
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        Familiar iPhone-style layout
+                    </li>
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        Tap any day to see its full date
+                    </li>
+                </ul>
+            </div>
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-6 py-14">
+                <div role="img" aria-label="Aaja’s month view with 25 Mangsir selected: Friday, 11 December 2026"
+                     class="w-[300px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
+                    <div class="flex h-[580px] flex-col gap-3.5 rounded-[42px] bg-white dark:bg-[#1C1C1E] px-4 pt-9 pb-5">
+                        <div class="flex flex-col gap-0.5 px-1">
+                            <span class="text-2xl font-bold tracking-[-0.01em]">मंसिर २०८३</span>
+                            <span class="text-[13px] text-gray-500 dark:text-gray-400">Nov – Dec 2026</span>
+                        </div>
+                        <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+                            <span>आइत</span><span>सोम</span><span>मंगल</span><span>बुध</span><span>बिही</span><span>शुक्र</span><span
+                                class="text-brand dark:text-brand-light">शनि</span></div>
+                        <div class="grid grid-cols-7 gap-y-1.5">
+                            <div class="h-11"></div>
+                            <div class="h-11"></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">१</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">17</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">२</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">18</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">३</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">19</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">४</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">20</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium text-brand dark:text-brand-light">५</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">21</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">६</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">22</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">७</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">23</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">८</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">24</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">९</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">25</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">१०</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">26</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">११</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">27</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium text-brand dark:text-brand-light">१२</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">28</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">१३</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">29</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">१४</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">30</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">१५</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">1</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">१६</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">2</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">१७</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">3</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">१८</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">4</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium text-brand dark:text-brand-light">१९</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">5</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">२०</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">6</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">२१</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">7</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] bg-brand dark:bg-brand-dark font-bold text-white">२२</span><span
+                                    class="text-[10px] font-semibold text-brand dark:text-brand-light">8</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">२३</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">9</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">२४</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">10</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] border-2 border-gray-900 dark:border-white font-bold">२५</span><span
+                                    class="text-[10px] font-semibold text-gray-900 dark:text-white">11</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium text-brand dark:text-brand-light">२६</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">12</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">२७</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">13</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">२८</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">14</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">२९</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">15</span></div>
+                            <div class="flex h-11 flex-col items-center gap-px"><span
+                                    class="flex size-[30px] items-center justify-center rounded-full text-[15px] font-medium">३०</span><span
+                                    class="text-[10px] text-gray-500 dark:text-gray-400">16</span></div>
+                            <div class="h-11"></div>
+                            <div class="h-11"></div>
+                            <div class="h-11"></div>
+                        </div>
+                        <div class="mt-auto flex flex-col gap-1 rounded-[18px] bg-gray-900 dark:bg-white/10 px-4 py-3.5">
+                            <span class="text-xs font-semibold text-cream">Selected</span>
+                            <span class="text-[17px] font-semibold text-white">शुक्रबार, २५ मंसिर २०८३</span>
+                            <span class="text-[13px] text-gray-300">Friday, 11 December 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 03 Year -->
+        <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div class="flex max-w-130 flex-col gap-[18px]">
+                <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light">03 · YEAR</span>
+                <h3 class="font-display text-[clamp(30px,2.8vw,40px)] leading-[1.08] font-extrabold tracking-[-0.035em] text-ink dark:text-white">
+                    The whole year, at a glance.</h3>
+                <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300">See all twelve months of 2083,
+                    Baisakh to Chaitra, with the matching AD months beside each one. Nepal publishes its official
+                    calendar one year at a time, and Aaja adds each new year once it’s out.</p>
+                <ul class="mt-2 flex flex-col gap-3">
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        The current month, always highlighted
+                    </li>
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        New years added as Nepal publishes them
+                    </li>
+                </ul>
+            </div>
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-6 py-14">
+                <div role="img" aria-label="Aaja’s year view of 2083 with Mangsir highlighted"
+                     class="w-[300px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
+                    <div class="flex h-[580px] flex-col gap-4 rounded-[42px] bg-white dark:bg-[#1C1C1E] px-4 pt-9 pb-5">
+                        <div class="flex flex-col gap-0.5 px-1">
+                            <span class="text-[30px] font-bold tracking-[-0.01em]">२०८३</span>
+                            <span class="text-[13px] text-gray-500 dark:text-gray-400">Apr 2026 – Apr 2027</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">बैशाख</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">Apr – May</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">जेठ</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">May – Jun</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">असार</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">Jun – Jul</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">साउन</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">Jul – Aug</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">भदौ</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">Aug – Sep</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">असोज</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">Sep – Oct</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">कात्तिक</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">Oct – Nov</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-brand dark:bg-brand-dark text-white">
+                                <span class="text-[15px] font-semibold">मंसिर</span><span
+                                    class="text-[11px] font-medium">Nov – Dec</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">पुस</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">Dec – Jan</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">माघ</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">Jan – Feb</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">फागुन</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">Feb – Mar</span></div>
+                            <div class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl bg-gray-50 dark:bg-white/5">
+                                <span class="text-[15px] font-semibold">चैत</span><span
+                                    class="text-[11px] text-gray-500 dark:text-gray-400">Mar – Apr</span></div>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between gap-3 rounded-[14px] border-[1.5px] border-dashed border-gray-300 dark:border-white/20 px-4 py-3.5">
+                            <span class="text-[17px] font-semibold text-gray-600 dark:text-gray-300">२०८४</span>
+                            <span class="text-right text-xs text-gray-500 dark:text-gray-400">Added once Nepal publishes it</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Small features -->
+        <div class="grid gap-10 border-t border-gray-200 dark:border-white/10 pt-14 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="flex flex-col gap-3">
+                <span class="flex size-10 items-center justify-center rounded-xl bg-brand dark:bg-brand-dark text-white"><svg
+                        aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12"
+                                                                                                  r="9"/><path
+                        d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink dark:text-white">Made for Nepalis
+                    abroad</h3>
+                <p class="text-[15px] leading-relaxed text-gray-600 dark:text-gray-300">Whether you’re in Brisbane, Doha
+                    or Seoul, the date from home is always one tap away.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="flex size-10 items-center justify-center rounded-xl bg-brand dark:bg-brand-dark text-white"><svg
+                        aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path
+                        d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path
+                        d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg></span>
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink dark:text-white">Kept up to
+                    date</h3>
+                <p class="text-[15px] leading-relaxed text-gray-600 dark:text-gray-300">Calendar data is updated without
+                    waiting for an app update, so the dates stay right.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="flex size-10 items-center justify-center rounded-xl bg-brand dark:bg-brand-dark text-white"><svg
+                        aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><rect
+                        x="2" y="7" width="20" height="5" rx="1"/><path d="M12 21V7"/><path
+                        d="M12 7H8.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Z"/><path
+                        d="M12 7h3.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg></span>
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink dark:text-white">Free at its
+                    core</h3>
+                <p class="text-[15px] leading-relaxed text-gray-600 dark:text-gray-300">The calendar is free to download
+                    and use. Check today’s date as often as you like.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="mx-auto flex max-w-7xl flex-col gap-12 px-6 py-24 lg:flex-row lg:gap-16 lg:px-8">
+    <div class="flex flex-col gap-4 lg:w-100 lg:shrink-0">
+        <h2 class="font-display text-[clamp(34px,3.6vw,52px)] leading-[1.05] font-extrabold tracking-[-0.04em] text-ink dark:text-white">
+            Questions, answered</h2>
+        <p class="text-[17px] leading-relaxed text-gray-600 dark:text-gray-300">Can’t find what you’re looking for?
+            Reach us through the <a href="#support"
+                                    class="font-semibold text-brand dark:text-brand-light hover:underline">support
+                page</a>.</p>
+    </div>
+    <dl class="flex min-w-0 flex-1 flex-col">
+        <div class="flex flex-col gap-2 border-t border-gray-200 dark:border-white/10 py-6">
+            <dt class="text-[17px] font-semibold">Which years does Aaja cover?</dt>
+            <dd class="leading-relaxed text-gray-600 dark:text-gray-300">Aaja covers BS 2083, the current year. Nepal
+                releases its official calendar one year at a time, and Aaja adds each new year once it’s published.
+            </dd>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-gray-200 dark:border-white/10 py-6">
+            <dt class="text-[17px] font-semibold">Is Aaja free?</dt>
+            <dd class="leading-relaxed text-gray-600 dark:text-gray-300">Yes. The calendar is free to download and
+                use.
+            </dd>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-gray-200 dark:border-white/10 py-6">
+            <dt class="text-[17px] font-semibold">What do I need to use it?</dt>
+            <dd class="leading-relaxed text-gray-600 dark:text-gray-300">An iPhone running [iOS VERSION] or later.</dd>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-gray-200 dark:border-white/10 py-6">
+            <dt class="text-[17px] font-semibold">Spotted a wrong date?</dt>
+            <dd class="leading-relaxed text-gray-600 dark:text-gray-300">Let us know through the support page and we’ll
+                check it against the official calendar.
+            </dd>
+        </div>
+    </dl>
+</section>
+
+<!-- ============ Download ============ -->
+<section id="download" class="px-6 pb-24 lg:px-8">
+    <div class="mx-auto flex max-w-[1216px] flex-col items-center gap-5 rounded-[32px] bg-ink px-6 py-20 dark:bg-night-2 dark:ring-1 dark:ring-white/10 text-center sm:px-12">
+        <span class="font-display text-[56px] leading-none font-extrabold tracking-[-0.045em] text-cream">Aaja</span>
+        <h2 class="font-display text-[clamp(34px,3.6vw,52px)] leading-[1.05] font-extrabold tracking-[-0.04em] text-white">
+            Know what day it is back home.</h2>
+        <p class="max-w-130 text-lg leading-relaxed text-gray-300">Download Aaja and keep the Bikram Sambat calendar in
+            your pocket.</p>
+        <!-- TODO: replace href with Aaja's App Store URL -->
+        <a href="#"
+           class="mt-2 inline-flex min-h-14 items-center gap-3 rounded-[14px] bg-white px-6 text-gray-900 hover:bg-cream">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M5 21h14"/>
+            </svg>
+            <span class="flex flex-col text-left leading-[1.15]">
+          <span class="text-xs text-gray-700">Download on the</span>
+          <span class="text-lg font-semibold">App Store</span>
+        </span>
+        </a>
+    </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer class="border-t border-gray-100 dark:border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8 lg:px-8">
+        <div class="flex items-center gap-2.5">
+            <span class="font-display text-[22px] leading-none font-extrabold tracking-[-0.04em] text-ink dark:text-white">Aaja</span>
+            <span class="text-sm text-gray-500 dark:text-gray-400">© 2026 Aaja. All rights reserved.</span>
+        </div>
+        <nav aria-label="Footer" class="flex flex-wrap gap-7">
+            <!-- TODO: point these at your hosted privacy policy and support pages -->
+            <a id="privacy" href="#"
+               class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Privacy
+                policy</a>
+            <a id="support" href="#"
+               class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Support</a>
+        </nav>
+    </div>
+</footer>
+
+<!--
+  Production build (optional, removes the CDN script):
+    1. npm install tailwindcss @tailwindcss/cli
+    2. Move the @theme block above into input.css, after: @import "tailwindcss";
+    3. npx @tailwindcss/cli -i input.css -o styles.css --minify
+    4. Replace the <script> and <style type="text/tailwindcss"> tags with <link rel="stylesheet" href="styles.css">
+-->
+</body>
+</html>
