@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" translate="no">
+<html lang="en" translate="no" class="scroll-pt-24">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,29 +57,31 @@
     </symbol>
 </svg>
 
+<!-- ============ Header (sticky) ============ -->
+<header id="site-header" class="group sticky top-0 z-50 border-b border-transparent bg-tint transition-[background-color,border-color,box-shadow] duration-200 dark:bg-night-2 data-[scrolled]:border-ink/10 data-[scrolled]:bg-tint/85 data-[scrolled]:shadow-[0_8px_24px_-16px_rgba(31,22,96,0.35)] data-[scrolled]:backdrop-blur-md dark:data-[scrolled]:border-white/10 dark:data-[scrolled]:bg-night-2/85">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-6 transition-[padding] duration-200 group-data-[scrolled]:py-3 lg:px-8">
+        <a href="#"
+           class="font-display text-[34px] leading-none font-extrabold tracking-[-0.04em] text-ink dark:text-white">Aaja</a>
+        <div role="group" aria-label="Language"
+             class="flex items-center gap-0.5 rounded-full bg-white/70 p-1 ring-1 ring-ink/10 dark:bg-white/10 dark:ring-white/15">
+            <button type="button" data-set-lang="en" aria-pressed="true"
+                    class="min-h-9 rounded-full px-3 text-sm font-semibold text-ink aria-pressed:bg-ink aria-pressed:text-white dark:text-white dark:aria-pressed:bg-white dark:aria-pressed:text-ink">
+                English
+            </button>
+            <button type="button" data-set-lang="ne" aria-pressed="false" lang="ne"
+                    class="min-h-9 rounded-full px-3 text-sm font-semibold text-ink aria-pressed:bg-ink aria-pressed:text-white dark:text-white dark:aria-pressed:bg-white dark:aria-pressed:text-ink">
+                नेपाली
+            </button>
+        </div>
+    </div>
+</header>
+
 <!-- ============ Hero ============ -->
 <div id="top" class="overflow-hidden bg-tint dark:bg-night-2">
-    <header>
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-6 lg:px-8">
-            <a href="#top"
-               class="font-display text-[34px] leading-none font-extrabold tracking-[-0.04em] text-ink dark:text-white">Aaja</a>
-            <div role="group" aria-label="Language"
-                 class="flex items-center gap-0.5 rounded-full bg-white/70 p-1 ring-1 ring-ink/10 dark:bg-white/10 dark:ring-white/15">
-                <button type="button" data-set-lang="en" aria-pressed="true"
-                        class="min-h-9 rounded-full px-3 text-sm font-semibold text-ink aria-pressed:bg-ink aria-pressed:text-white dark:text-white dark:aria-pressed:bg-white dark:aria-pressed:text-ink">
-                    English
-                </button>
-                <button type="button" data-set-lang="ne" aria-pressed="false" lang="ne"
-                        class="min-h-9 rounded-full px-3 text-sm font-semibold text-ink aria-pressed:bg-ink aria-pressed:text-white dark:text-white dark:aria-pressed:bg-white dark:aria-pressed:text-ink">
-                    नेपाली
-                </button>
-            </div>
-        </div>
-    </header>
 
     <section
-            class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-6 pt-12 pb-18 lg:flex-row lg:px-8">
-        <div class="flex w-full max-w-160 flex-col gap-8">
+            class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-6 pt-8 pb-14 sm:pt-12 sm:pb-18 lg:flex-row lg:px-8">
+        <div class="flex w-full max-w-160 flex-col gap-8 sm:items-center sm:text-center lg:items-start lg:text-left">
             <h1 class="font-display leading-[0.98] font-extrabold tracking-[-0.045em] text-ink dark:text-white text-[clamp(44px,6vw,84px)] ne:leading-[1.25] ne:tracking-normal"
                 data-i18n="hero_h1">Aaja, Nepali Calendar.</h1>
             <p class="max-w-135 text-xl leading-[1.55] text-ink-soft dark:text-lavender" data-i18n="hero_p1">A Bikram
@@ -89,7 +91,7 @@
                 <b>Tithi</b> at a glance, BS and AD dates side by side, and the views that feels familiar on your
                 iPhone.</p>
 
-            <div class="flex flex-wrap items-center gap-5">
+            <div class="flex flex-wrap items-center gap-5 sm:justify-center lg:justify-start">
                 <a href="https://apps.apple.com/us/app/aaja/id6832997292"
                    class="inline-flex min-h-[58px] items-center gap-3 rounded-[14px] px-[22px] bg-ink dark:bg-white text-white dark:text-ink">
                     <svg aria-hidden="true" width="34" height="34"
@@ -106,10 +108,10 @@
         </div>
 
         <div class="flex w-full justify-center lg:w-auto lg:flex-[0_1_600px]">
-            <div class="relative h-[700px] w-full max-w-[520px] sm:h-[880px] sm:max-w-[600px]">
+            <div class="relative h-[664px] w-full max-w-[520px] sm:h-[916px] sm:max-w-[600px]">
 
                 <!-- Phone: month view (real screenshot) -->
-                <div class="absolute top-0 right-0 z-10 w-[300px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_40px_70px_-30px_rgba(31,22,96,0.55)] sm:right-[clamp(0px,100%_-_560px,40px)] sm:w-[420px] sm:rounded-[72px] sm:p-3.5">
+                <div class="absolute top-0 left-1/2 z-10 w-[300px] -translate-x-1/2 sm:left-auto sm:translate-x-0 rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_40px_70px_-30px_rgba(31,22,96,0.55)] sm:right-[clamp(36px,100%_-_560px,40px)] sm:w-[420px] sm:rounded-[72px] sm:p-3.5">
                     <picture>
                         <source srcset="screen-month-details-en-dark.png"
                                 data-srcset-en="screen-month-details-en-dark.png"
@@ -119,36 +121,38 @@
                              alt="Aaja’s month view for Mangsir 2083, showing each day’s BS date, AD date and tithi"
                              width="600" height="1304" class="block h-auto w-full rounded-[42px] sm:rounded-[58px]">
                     </picture>
+
+                    <!-- Today pill: in the empty end of the screenshot's last week -->
+                    <div aria-hidden="true"
+                         class="absolute top-[60%] left-[42%] z-20 flex items-center gap-2 rounded-full bg-cream py-2 pr-3 pl-2 whitespace-nowrap shadow-[0_20px_36px_-18px_rgba(31,22,96,0.45)] sm:gap-3.5 sm:py-2.5 sm:pr-6 sm:pl-2.5">
+                        <span class="flex size-10 items-center justify-center rounded-full bg-ink text-[15px] font-bold text-white sm:size-12 sm:text-[17px]"
+                              data-num="22">22</span>
+                        <span class="flex flex-col leading-tight">
+                            <span class="text-xs font-medium text-[#3D3680] sm:text-[13px]" data-i18n="today">Today</span>
+                            <span class="text-sm font-semibold text-[#1F1660] sm:text-lg" data-i18n="pill_date">Tuesday, 22 Mangsir</span>
+                        </span>
+                    </div>
+
+                    <!-- Conversion bar: just below the app's आज button, across the phone's bottom edge -->
+                    <div aria-hidden="true"
+                         class="absolute -right-3 bottom-7 -left-3 z-20 flex min-h-[60px] items-center justify-center gap-2.5 rounded-full bg-tint-2 px-5 whitespace-nowrap text-ink shadow-[0_20px_36px_-18px_rgba(31,22,96,0.4)] dark:bg-night-3 dark:text-white sm:-right-9 sm:bottom-8 sm:-left-15 sm:min-h-[68px] sm:gap-3.5 sm:px-7">
+                        <span class="text-[15px] font-semibold sm:text-[17px]">8 December 2026</span>
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 4 3 8l4 4"/>
+                            <path d="M3 8h13"/>
+                            <path d="m17 12 4 4-4 4"/>
+                            <path d="M21 16H8"/>
+                        </svg>
+                        <span class="text-[15px] font-semibold sm:text-[17px]" data-i18n="bar_bs">2083 Mangsir 22</span>
+                    </div>
                 </div>
 
                 <!-- App icon -->
                 <img src="aaja-icon.png" alt="Aaja app icon" width="300" height="300"
-                     class="absolute top-[200px] left-0 z-20 size-32 drop-shadow-[0_24px_24px_rgba(31,22,96,0.35)] sm:top-[280px] sm:left-auto sm:right-[calc(clamp(0px,100%_-_560px,40px)_+_324px)] sm:size-[150px] rounded-4xl">
+                     class="absolute left-0 top-[150px] z-20 size-24 rounded-3xl drop-shadow-[0_24px_24px_rgba(31,22,96,0.35)] sm:top-[210px] sm:left-auto sm:right-[calc(clamp(36px,100%_-_560px,40px)_+_324px)] sm:size-[150px] sm:rounded-4xl">
 
-                <!-- Today pill -->
-                <div aria-hidden="true"
-                     class="absolute top-[535px] -right-3 z-20 flex items-center sm:top-[520px] gap-3.5 rounded-full bg-cream py-2.5 pr-6 pl-2.5 shadow-[0_20px_36px_-18px_rgba(31,22,96,0.45)]">
-                    <span class="flex size-12 items-center justify-center rounded-full bg-ink text-[17px] font-bold text-white"
-                          data-num="22">22</span>
-                    <span class="flex flex-col leading-tight">
-              <span class="text-[13px] font-medium text-[#3D3680]" data-i18n="today">Today</span>
-              <span class="text-lg font-semibold text-[#1F1660]" data-i18n="pill_date">Tuesday, 22 Mangsir</span>
-            </span>
-                </div>
 
-                <!-- Conversion bar -->
-                <div aria-hidden="true"
-                     class="absolute -right-9 bottom-0 left-10 z-20 sm:bottom-8 flex min-h-[68px] justify-center items-center gap-3.5 rounded-full bg-tint-2 dark:bg-night-3 px-7 whitespace-nowrap text-ink dark:text-white shadow-[0_20px_36px_-18px_rgba(31,22,96,0.4)] sm:left-[80px]">
-                    <span class="text-[17px] font-semibold">8 December 2026</span>
-                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 4 3 8l4 4"/>
-                        <path d="M3 8h13"/>
-                        <path d="m17 12 4 4-4 4"/>
-                        <path d="M21 16H8"/>
-                    </svg>
-                    <span class="text-[17px] font-semibold" data-i18n="bar_bs">2083 Mangsir 22</span>
-                </div>
 
             </div>
         </div>
@@ -158,7 +162,7 @@
 
 <!-- ============ Features ============ -->
 <section id="features" class="bg-white dark:bg-night">
-    <div class="mx-auto flex max-w-7xl flex-col gap-22 px-6 pt-26 pb-24 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-16 px-6 pt-16 pb-16 sm:gap-22 sm:pt-26 sm:pb-24 lg:px-8">
         <div class="flex max-w-180 flex-col gap-4">
             <span class="text-[15px] font-semibold text-brand dark:text-brand-light" data-i18n="why">Why Aaja</span>
             <h2 class="font-display text-[clamp(34px,3.6vw,52px)] leading-[1.05] font-extrabold tracking-[-0.04em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
@@ -169,7 +173,7 @@
         </div>
 
         <!-- 01 Year -->
-        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div class="grid grid-cols-1 items-center gap-10 min-[720px]:grid-cols-2 min-[720px]:gap-10 lg:gap-16">
             <div class="flex max-w-130 flex-col gap-[18px]">
                 <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light"
                       data-i18n="f1_eyebrow">01 · YEAR</span>
@@ -195,7 +199,7 @@
                         <span data-i18n="f1_b2">Tap any month to see its full month</span></li>
                 </ul>
             </div>
-            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-14 sm:px-6">
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-10 sm:px-6 sm:py-14">
                 <div class="w-full max-w-[350px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
                     <div class="flex flex-col rounded-[42px] bg-white dark:bg-[#1C1C1E]">
                         <picture>
@@ -212,8 +216,8 @@
         </div>
 
         <!-- 02 Month -->
-        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div class="flex max-w-130 flex-col gap-[18px] lg:order-last">
+        <div class="grid grid-cols-1 items-center gap-10 min-[720px]:grid-cols-2 min-[720px]:gap-10 lg:gap-16">
+            <div class="flex max-w-130 flex-col gap-[18px] min-[720px]:order-last">
                 <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light"
                       data-i18n="f2_eyebrow">02 · MONTH</span>
                 <h3 class="font-display text-[clamp(30px,2.8vw,40px)] leading-[1.08] font-extrabold tracking-[-0.035em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
@@ -238,7 +242,7 @@
                         <span data-i18n="f2_b2">Tap any day to see its full date</span></li>
                 </ul>
             </div>
-            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-14 sm:px-6">
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-10 sm:px-6 sm:py-14">
                 <div class="w-full max-w-[350px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
                     <div class="flex flex-col rounded-[42px] bg-white dark:bg-[#1C1C1E]">
                         <picture>
@@ -257,7 +261,7 @@
         </div>
 
         <!-- 03 Day -->
-        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div class="grid grid-cols-1 items-center gap-10 min-[720px]:grid-cols-2 min-[720px]:gap-10 lg:gap-16">
             <div class="flex max-w-130 flex-col gap-[18px]">
                 <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light"
                       data-i18n="f3_eyebrow">03 · DAY</span>
@@ -290,7 +294,7 @@
                         <span data-i18n="f3_b3">Tap an event to see its details</span></li>
                 </ul>
             </div>
-            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-14 sm:px-6">
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-10 sm:px-6 sm:py-14">
                 <div class="w-full max-w-[350px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
                     <div class="flex flex-col rounded-[42px] bg-white dark:bg-[#1C1C1E]">
                         <picture>
@@ -306,8 +310,8 @@
         </div>
 
         <!-- 04 Event -->
-        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div class="flex max-w-130 flex-col gap-[18px] lg:order-last">
+        <div class="grid grid-cols-1 items-center gap-10 min-[720px]:grid-cols-2 min-[720px]:gap-10 lg:gap-16">
+            <div class="flex max-w-130 flex-col gap-[18px] min-[720px]:order-last">
                 <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light"
                       data-i18n="f4_eyebrow">04 · EVENT</span>
                 <h3 class="font-display text-[clamp(30px,2.8vw,40px)] leading-[1.08] font-extrabold tracking-[-0.035em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
@@ -331,7 +335,7 @@
                         <span data-i18n="f4_b2">All the details in one place</span></li>
                 </ul>
             </div>
-            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-14 sm:px-6">
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-10 sm:px-6 sm:py-14">
                 <div class="w-full max-w-[350px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
                     <div class="flex flex-col rounded-[42px] bg-white dark:bg-[#1C1C1E]">
                         <picture>
@@ -348,7 +352,7 @@
         </div>
 
         <!-- Small features -->
-        <div class="grid gap-10 border-t border-gray-200 dark:border-white/10 pt-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-10 border-t border-gray-200 dark:border-white/10 pt-12 sm:pt-14 min-[720px]:grid-cols-3 min-[720px]:gap-8 lg:gap-10">
             <div class="flex flex-col gap-3">
                 <span class="flex size-10 items-center justify-center rounded-xl bg-brand dark:bg-brand-dark text-white"><svg
                         aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -388,7 +392,7 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section id="faq" class="mx-auto flex max-w-7xl flex-col gap-12 px-6 py-24 lg:flex-row lg:gap-16 lg:px-8">
+<section id="faq" class="mx-auto flex max-w-7xl flex-col gap-10 px-6 py-16 sm:gap-12 sm:py-24 lg:flex-row lg:gap-16 lg:px-8">
     <div class="flex flex-col gap-4 lg:w-100 lg:shrink-0">
         <h2 class="font-display text-[clamp(34px,3.6vw,52px)] leading-[1.05] font-extrabold tracking-[-0.04em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
             data-i18n="faq_h2">Questions, answered</h2>
@@ -439,8 +443,8 @@
 </section>
 
 <!-- ============ Download ============ -->
-<section id="download" class="px-6 pb-24 lg:px-8">
-    <div class="mx-auto flex max-w-[1216px] flex-col items-center gap-5 rounded-[32px] bg-ink px-6 py-20 dark:bg-night-2 dark:ring-1 dark:ring-white/10 text-center sm:px-12">
+<section id="download" class="px-6 pb-16 sm:pb-24 lg:px-8">
+    <div class="mx-auto flex max-w-[1216px] flex-col items-center gap-5 rounded-[32px] bg-ink px-6 py-14 sm:py-20 dark:bg-night-2 dark:ring-1 dark:ring-white/10 text-center sm:px-12">
         <span class="font-display text-[56px] leading-none font-extrabold tracking-[-0.045em] text-cream">Aaja</span>
         <h2 class="font-display text-[clamp(34px,3.6vw,52px)] leading-[1.05] font-extrabold tracking-[-0.04em] text-white ne:leading-[1.3] ne:tracking-normal"
             data-i18n="dl_h2">Know what Nepali day is today</h2>
@@ -660,6 +664,15 @@
                 setLang(b.getAttribute('data-set-lang'));
             });
         });
+    })();
+</script>
+<script>
+    /* Sticky header: adds data-scrolled once the page moves, for the slimmer, blurred style */
+    (function () {
+        var h = document.getElementById('site-header');
+        function update() { h.toggleAttribute('data-scrolled', window.scrollY > 8); }
+        update();
+        window.addEventListener('scroll', update, { passive: true });
     })();
 </script>
 </body>
