@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="google" content="notranslate">
+    <!-- Security: only load scripts, styles, fonts and images from this site and the two services the page uses -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Aaja — Bikram Sambat calendar for iPhone</title>
     <meta name="description"
           content="Aaja puts the Bikram Sambat calendar on your iPhone. See today’s date in BS and AD, browse the month, and always know what day it is back home.">
@@ -21,8 +24,11 @@
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
 
-    <!-- Tailwind CSS v4 (browser build). For production, compile with the Tailwind CLI instead; see the note at the end of this file. -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Tailwind CSS v4 (browser build), pinned to one version with an integrity hash so a changed file is refused.
+         To upgrade: change the version in the URL and replace the hash (see the note at the end of this file). -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"></script>
     <style type="text/tailwindcss">
         @theme {
             --color-brand: #432DD7;      /* Aaja accent (light) */
@@ -490,6 +496,12 @@
     2. Move the @theme block above into input.css, after: @import "tailwindcss";
     3. npx @tailwindcss/cli -i input.css -o styles.css --minify
     4. Replace the <script> and <style type="text/tailwindcss"> tags with <link rel="stylesheet" href="styles.css">
+       and remove https://cdn.jsdelivr.net from the Content-Security-Policy.
+
+  Upgrading the Tailwind browser build instead:
+    npm view @tailwindcss/browser version              (latest version)
+    curl -sL https://cdn.jsdelivr.net/npm/@tailwindcss/browser@<version>/dist/index.global.js \
+      | openssl dgst -sha384 -binary | openssl base64 -A   (new integrity hash: prefix it with sha384-)
 -->
 <script>
     /* Language switch: English / नेपाली. Text lives in T below; images use data-src-en / data-src-ne. */
