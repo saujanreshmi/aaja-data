@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en" translate="no" class="scroll-pt-24">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google" content="notranslate">
+    <!-- Security: only load scripts, styles, fonts and images from this site and the two services the page uses -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Aaja — Bikram Sambat calendar for iPhone</title>
+    <meta name="description"
+          content="Aaja puts the Bikram Sambat calendar on your iPhone. See today’s date in BS and AD, browse the month, and always know what day it is back home.">
+    <meta property="og:title" content="Aaja — Today, the Nepali way.">
+    <meta property="og:description"
+          content="Bikram Sambat dates at a glance, BS and AD side by side, and a month view that feels just like your iPhone calendar.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ECEAFB" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#18133D" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="aaja-icon.png">
+    <link rel="apple-touch-icon" href="aaja-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+
+    <!-- Tailwind CSS v4 (browser build), pinned to one version with an integrity hash so a changed file is refused.
+         To upgrade: change the version in the URL and replace the hash (see the note at the end of this file). -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+            integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+            crossorigin="anonymous"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-brand: #432DD7;      /* Aaja accent (light) */
+            --color-brand-dark: #7262E1; /* Aaja accent (dark appearance) */
+            --color-ink: #1F1660;        /* headings, outlines */
+            --color-ink-soft: #3D3680;   /* hero body copy */
+            --color-tint: #ECEAFB;       /* hero + panel background */
+            --color-tint-2: #D9D4F7;     /* floating bar */
+            --color-lilac: #E4E0FF;      /* wordmark on brand */
+            --color-cream: #FBEFC9;      /* warm accent */
+            /* Dark mode */
+            --color-night: #0E0B24;      /* page */
+            --color-night-2: #18133D;    /* hero + panels */
+            --color-night-3: #2A2363;    /* floating bar */
+            --color-lavender: #C9C3F5;   /* soft body copy */
+            --color-brand-light: #A99FF6;/* accent text on dark */
+            --font-sans: "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+            --font-display: "Bricolage Grotesque", "Inter", "Noto Sans Devanagari", sans-serif;
+        }
+
+        /* ne: styles that apply while the page is in Nepali */
+        @custom-variant ne (&:where(:lang(ne), :lang(ne) *));
+    </style>
+</head>
+<body class="bg-white font-sans text-gray-900 antialiased dark:bg-night dark:text-gray-100">
+<svg xmlns="http://www.w3.org/2000/svg"
+     style="display: none;"
+     aria-hidden="true">
+    <symbol id="apple-logo" viewBox="0 0 41.5 51">
+        <path fill="currentColor"
+              d="M40.2,17.4c-3.4,2.1-5.5,5.7-5.5,9.7c0,4.5,2.7,8.6,6.8,10.3c-0.8,2.6-2,5-3.5,7.2c-2.2,3.1-4.5,6.3-7.9,6.3s-4.4-2-8.4-2c-3.9,0-5.3,2.1-8.5,2.1s-5.4-2.9-7.9-6.5C2,39.5,0.1,33.7,0,27.6c0-9.9,6.4-15.2,12.8-15.2c3.4,0,6.2,2.2,8.3,2.2c2,0,5.2-2.3,9-2.3C34.1,12.2,37.9,14.1,40.2,17.4z M28.3,8.1C30,6.1,30.9,3.6,31,1c0-0.3,0-0.7-0.1-1c-2.9,0.3-5.6,1.7-7.5,3.9c-1.7,1.9-2.7,4.3-2.8,6.9c0,0.3,0,0.6,0.1,0.9c0.2,0,0.5,0.1,0.7,0.1C24.1,11.6,26.6,10.2,28.3,8.1z"/>
+    </symbol>
+</svg>
+
+<!-- ============ Header (sticky) ============ -->
+<header id="site-header" class="group sticky top-0 z-50 border-b border-transparent bg-tint transition-[background-color,border-color,box-shadow] duration-200 dark:bg-night-2 data-[scrolled]:border-ink/10 data-[scrolled]:bg-tint/85 data-[scrolled]:shadow-[0_8px_24px_-16px_rgba(31,22,96,0.35)] data-[scrolled]:backdrop-blur-md dark:data-[scrolled]:border-white/10 dark:data-[scrolled]:bg-night-2/85">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-6 transition-[padding] duration-200 group-data-[scrolled]:py-3 lg:px-8">
+        <a href="#"
+           class="font-display text-[34px] leading-none font-extrabold tracking-[-0.04em] text-ink dark:text-white">Aaja</a>
+        <div role="group" aria-label="Language"
+             class="flex items-center gap-0.5 rounded-full bg-white/70 p-1 ring-1 ring-ink/10 dark:bg-white/10 dark:ring-white/15">
+            <button type="button" data-set-lang="en" aria-pressed="true"
+                    class="min-h-9 rounded-full px-3 text-sm font-semibold text-ink aria-pressed:bg-ink aria-pressed:text-white dark:text-white dark:aria-pressed:bg-white dark:aria-pressed:text-ink">
+                English
+            </button>
+            <button type="button" data-set-lang="ne" aria-pressed="false" lang="ne"
+                    class="min-h-9 rounded-full px-3 text-sm font-semibold text-ink aria-pressed:bg-ink aria-pressed:text-white dark:text-white dark:aria-pressed:bg-white dark:aria-pressed:text-ink">
+                नेपाली
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<div id="top" class="overflow-hidden bg-tint dark:bg-night-2">
+
+    <section
+            class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-6 pt-8 pb-14 sm:pt-12 sm:pb-18 lg:flex-row lg:px-8">
+        <div class="flex w-full max-w-160 flex-col gap-8 sm:items-center sm:text-center lg:items-start lg:text-left">
+            <h1 class="font-display leading-[0.98] font-extrabold tracking-[-0.045em] text-ink dark:text-white text-[clamp(44px,6vw,84px)] ne:leading-[1.25] ne:tracking-normal"
+                data-i18n="hero_h1">Aaja, Nepali Calendar.</h1>
+            <p class="max-w-135 text-xl leading-[1.55] text-ink-soft dark:text-lavender" data-i18n="hero_p1">A Bikram
+                Sambat calendar based on Nepal's official Panchanga, with dates and events added as they become
+                available.</p>
+            <p class="max-w-135 text-xl leading-[1.55] text-ink-soft dark:text-lavender" data-i18n-html="hero_p2">See
+                <b>Tithi</b> at a glance, BS and AD dates side by side, and the views that feels familiar on your
+                iPhone.</p>
+
+            <div class="flex flex-wrap items-center gap-5 sm:justify-center lg:justify-start">
+                <a href="https://apps.apple.com/us/app/aaja/id6832997292"
+                   class="inline-flex min-h-[58px] items-center gap-3 rounded-[14px] px-[22px] bg-ink dark:bg-white text-white dark:text-ink">
+                    <svg aria-hidden="true" width="34" height="34"
+                         viewBox="0 0 41.5 51" fill="currentColor">
+                        <use href="#apple-logo"></use>
+                    </svg>
+                    <span class="flex flex-col leading-[1.15]">
+              <span class="text-xs font-medium">Download on the</span>
+              <span class="text-xl font-bold tracking-[-0.01em]">App Store</span>
+            </span>
+                </a>
+                <span class="text-[15px] font-medium text-ink-soft dark:text-lavender" data-i18n="hero_free">Free · iPhone</span>
+            </div>
+        </div>
+
+        <div class="flex w-full justify-center lg:w-auto lg:flex-[0_1_600px]">
+            <div class="relative h-[664px] w-full max-w-[520px] sm:h-[916px] sm:max-w-[600px]">
+
+                <!-- Phone: month view (real screenshot) -->
+                <div class="absolute top-0 left-1/2 z-10 w-[300px] -translate-x-1/2 sm:left-auto sm:translate-x-0 rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_40px_70px_-30px_rgba(31,22,96,0.55)] sm:right-[clamp(36px,100%_-_560px,40px)] sm:w-[420px] sm:rounded-[72px] sm:p-3.5">
+                    <picture>
+                        <source srcset="screen-month-details-en-dark.png"
+                                data-srcset-en="screen-month-details-en-dark.png"
+                                data-srcset-ne="screen-month-details-ne-dark.png" media="(prefers-color-scheme: dark)">
+                        <img src="screen-month-details-en.png" data-src-en="screen-month-details-en.png"
+                             data-src-ne="screen-month-details-ne.png"
+                             alt="Aaja’s month view for Mangsir 2083, showing each day’s BS date, AD date and tithi"
+                             width="600" height="1304" class="block h-auto w-full rounded-[42px] sm:rounded-[58px]">
+                    </picture>
+
+                    <!-- Today pill: in the empty end of the screenshot's last week -->
+                    <div aria-hidden="true"
+                         class="absolute top-[60%] left-[42%] z-20 flex items-center gap-2 rounded-full bg-cream py-2 pr-3 pl-2 whitespace-nowrap shadow-[0_20px_36px_-18px_rgba(31,22,96,0.45)] sm:gap-3.5 sm:py-2.5 sm:pr-6 sm:pl-2.5">
+                        <span class="flex size-10 items-center justify-center rounded-full bg-ink text-[15px] font-bold text-white sm:size-12 sm:text-[17px]"
+                              data-num="22">22</span>
+                        <span class="flex flex-col leading-tight">
+                            <span class="text-xs font-medium text-[#3D3680] sm:text-[13px]" data-i18n="today">Today</span>
+                            <span class="text-sm font-semibold text-[#1F1660] sm:text-lg" data-i18n="pill_date">Tuesday, 22 Mangsir</span>
+                        </span>
+                    </div>
+
+                    <!-- Conversion bar: just below the app's आज button, across the phone's bottom edge -->
+                    <div aria-hidden="true"
+                         class="absolute -right-3 bottom-7 -left-3 z-20 flex min-h-[60px] items-center justify-center gap-2.5 rounded-full bg-tint-2 px-5 whitespace-nowrap text-ink shadow-[0_20px_36px_-18px_rgba(31,22,96,0.4)] dark:bg-night-3 dark:text-white sm:-right-9 sm:bottom-8 sm:-left-15 sm:min-h-[68px] sm:gap-3.5 sm:px-7">
+                        <span class="text-[15px] font-semibold sm:text-[17px]">8 December 2026</span>
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 4 3 8l4 4"/>
+                            <path d="M3 8h13"/>
+                            <path d="m17 12 4 4-4 4"/>
+                            <path d="M21 16H8"/>
+                        </svg>
+                        <span class="text-[15px] font-semibold sm:text-[17px]" data-i18n="bar_bs">2083 Mangsir 22</span>
+                    </div>
+                </div>
+
+                <!-- App icon -->
+                <img src="aaja-icon.png" alt="Aaja app icon" width="300" height="300"
+                     class="absolute left-0 top-[150px] z-20 size-24 rounded-3xl drop-shadow-[0_24px_24px_rgba(31,22,96,0.35)] sm:top-[210px] sm:left-auto sm:right-[calc(clamp(36px,100%_-_560px,40px)_+_324px)] sm:size-[150px] sm:rounded-4xl">
+
+
+
+            </div>
+        </div>
+    </section>
+</div>
+
+
+<!-- ============ Features ============ -->
+<section id="features" class="bg-white dark:bg-night">
+    <div class="mx-auto flex max-w-7xl flex-col gap-16 px-6 pt-16 pb-16 sm:gap-22 sm:pt-26 sm:pb-24 lg:px-8">
+        <div class="flex max-w-180 flex-col gap-4">
+            <span class="text-[15px] font-semibold text-brand dark:text-brand-light" data-i18n="why">Why Aaja</span>
+            <h2 class="font-display text-[clamp(34px,3.6vw,52px)] leading-[1.05] font-extrabold tracking-[-0.04em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
+                data-i18n="feat_h2">Everything you need from a Nepali calendar. Nothing you don’t.</h2>
+            <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="feat_p">Built for Nepalis
+                living in Australia, the US, the UK, the UAE, Qatar, Korea, Japan & Many more — anywhere the wall
+                calendar from home isn’t.</p>
+        </div>
+
+        <!-- 01 Year -->
+        <div class="grid grid-cols-1 items-center gap-10 min-[720px]:grid-cols-2 min-[720px]:gap-10 lg:gap-16">
+            <div class="flex max-w-130 flex-col gap-[18px]">
+                <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light"
+                      data-i18n="f1_eyebrow">01 · YEAR</span>
+                <h3 class="font-display text-[clamp(30px,2.8vw,40px)] leading-[1.08] font-extrabold tracking-[-0.035em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
+                    data-i18n="f1_h3">The whole year, at a glance.</h3>
+                <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="f1_p">See all twelve
+                    months, Baisakh to Chaitra. Nepal publishes its official calendar one year at a time, and Aaja adds
+                    each new year once it’s out.</p>
+                <ul class="mt-2 flex flex-col gap-3">
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        <span data-i18n="f1_b1">The current year & month, always highlighted</span></li>
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        <span data-i18n="f1_b2">Tap any month to see its full month</span></li>
+                </ul>
+            </div>
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-10 sm:px-6 sm:py-14">
+                <div class="w-full max-w-[350px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
+                    <div class="flex flex-col rounded-[42px] bg-white dark:bg-[#1C1C1E]">
+                        <picture>
+                            <source srcset="screen-year-en-dark.png" data-srcset-en="screen-year-en-dark.png"
+                                    data-srcset-ne="screen-year-ne-dark.png" media="(prefers-color-scheme: dark)">
+                            <img src="screen-year-en.png" data-src-en="screen-year-en.png"
+                                 data-src-ne="screen-year-ne.png"
+                                 alt="Aaja’s year view of 2083 with Mangsir highlighted"
+                                 class="block h-auto w-full rounded-[42px]">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 02 Month -->
+        <div class="grid grid-cols-1 items-center gap-10 min-[720px]:grid-cols-2 min-[720px]:gap-10 lg:gap-16">
+            <div class="flex max-w-130 flex-col gap-[18px] min-[720px]:order-last">
+                <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light"
+                      data-i18n="f2_eyebrow">02 · MONTH</span>
+                <h3 class="font-display text-[clamp(30px,2.8vw,40px)] leading-[1.08] font-extrabold tracking-[-0.035em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
+                    data-i18n="f2_h3">Month view - simple yet detailed.</h3>
+                <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="f2_p">Every day carries
+                    both its BS, AD date & Tithi, and Saturdays & Holidays stand out the way they do on the wall
+                    calendar back home.</p>
+                <ul class="mt-2 flex flex-col gap-3">
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        <span data-i18n="f2_b1">Familiar wall calendar layout</span></li>
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        <span data-i18n="f2_b2">Tap any day to see its full date</span></li>
+                </ul>
+            </div>
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-10 sm:px-6 sm:py-14">
+                <div class="w-full max-w-[350px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
+                    <div class="flex flex-col rounded-[42px] bg-white dark:bg-[#1C1C1E]">
+                        <picture>
+                            <source srcset="screen-month-dense-en-dark.png"
+                                    data-srcset-en="screen-month-dense-en-dark.png"
+                                    data-srcset-ne="screen-month-dense-ne-dark.png"
+                                    media="(prefers-color-scheme: dark)">
+                            <img src="screen-month-dense-en.png" data-src-en="screen-month-dense-en.png"
+                                 data-src-ne="screen-month-dense-ne.png"
+                                 alt="Aaja’s month view with 25 Mangsir selected: Friday, 11 December 2026"
+                                 class="block h-auto w-full rounded-[42px]">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 03 Day -->
+        <div class="grid grid-cols-1 items-center gap-10 min-[720px]:grid-cols-2 min-[720px]:gap-10 lg:gap-16">
+            <div class="flex max-w-130 flex-col gap-[18px]">
+                <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light"
+                      data-i18n="f3_eyebrow">03 · DAY</span>
+                <h3 class="font-display text-[clamp(30px,2.8vw,40px)] leading-[1.08] font-extrabold tracking-[-0.035em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
+                    data-i18n="f3_h3">The day view feels just like home.</h3>
+                <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="f3_p">See the tithi and
+                    moon phase at a glance, along with the current time in Nepal. View the day, month, year, and
+                    weekday, with the AD date right underneath. You can also see the events for the day.</p>
+                <ul class="mt-2 flex flex-col gap-3">
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        <span data-i18n="f3_b1">BS and AD dates, side by side</span></li>
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        <span data-i18n="f3_b2">Tap an "आज" to open current date</span></li>
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        <span data-i18n="f3_b3">Tap an event to see its details</span></li>
+                </ul>
+            </div>
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-10 sm:px-6 sm:py-14">
+                <div class="w-full max-w-[350px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
+                    <div class="flex flex-col rounded-[42px] bg-white dark:bg-[#1C1C1E]">
+                        <picture>
+                            <source srcset="screen-day-en-dark.png" data-srcset-en="screen-day-en-dark.png"
+                                    data-srcset-ne="screen-day-ne-dark.png" media="(prefers-color-scheme: dark)">
+                            <img src="screen-day-en.png" data-src-en="screen-day-en.png" data-src-ne="screen-day-ne.png"
+                                 alt="Aaja’s today screen: 22 Mangsir 2083, Tuesday, 8 December 2026"
+                                 class="block h-auto w-full rounded-[42px]">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 04 Event -->
+        <div class="grid grid-cols-1 items-center gap-10 min-[720px]:grid-cols-2 min-[720px]:gap-10 lg:gap-16">
+            <div class="flex max-w-130 flex-col gap-[18px] min-[720px]:order-last">
+                <span class="text-sm font-bold tracking-[0.08em] text-brand dark:text-brand-light"
+                      data-i18n="f4_eyebrow">04 · EVENT</span>
+                <h3 class="font-display text-[clamp(30px,2.8vw,40px)] leading-[1.08] font-extrabold tracking-[-0.035em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
+                    data-i18n="f4_h3">Each event gets its own page.</h3>
+                <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="f4_p">See each event on
+                    its own screen, with its date, tithi, and other important details.</p>
+                <ul class="mt-2 flex flex-col gap-3">
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        <span data-i18n="f4_b1">One event at a time</span></li>
+                    <li class="flex items-center gap-3 font-medium">
+                        <svg aria-hidden="true" class="shrink-0 text-brand dark:text-brand-light" width="20" height="20"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        <span data-i18n="f4_b2">All the details in one place</span></li>
+                </ul>
+            </div>
+            <div class="flex justify-center rounded-[32px] bg-tint dark:bg-night-2 px-4 py-10 sm:px-6 sm:py-14">
+                <div class="w-full max-w-[350px] rounded-[52px] bg-gray-900 p-2.5 dark:ring-1 dark:ring-white/15 shadow-[0_30px_60px_-20px_rgba(17,24,39,0.35)]">
+                    <div class="flex flex-col rounded-[42px] bg-white dark:bg-[#1C1C1E]">
+                        <picture>
+                            <source srcset="screen-event-en-dark.png" data-srcset-en="screen-event-en-dark.png"
+                                    data-srcset-ne="screen-event-ne-dark.png" media="(prefers-color-scheme: dark)">
+                            <img src="screen-event-en.png" data-src-en="screen-event-en.png"
+                                 data-src-ne="screen-event-ne.png"
+                                 alt="Aaja’s event page, showing an event’s date, tithi and details"
+                                 class="block h-auto w-full rounded-[42px]">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Small features -->
+        <div class="grid gap-10 border-t border-gray-200 dark:border-white/10 pt-12 sm:pt-14 min-[720px]:grid-cols-3 min-[720px]:gap-8 lg:gap-10">
+            <div class="flex flex-col gap-3">
+                <span class="flex size-10 items-center justify-center rounded-xl bg-brand dark:bg-brand-dark text-white"><svg
+                        aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12"
+                                                                                                  r="9"/><path
+                        d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
+                    data-i18n="s1_h3">Made for Nepalis abroad</h3>
+                <p class="text-[15px] leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="s1_p">Whether you’re
+                    in Sydney, Doha, or Seoul, your Nepali date is always one tap away.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="flex size-10 items-center justify-center rounded-xl bg-brand dark:bg-brand-dark text-white"><svg
+                        aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path
+                        d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path
+                        d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg></span>
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
+                    data-i18n="s2_h3">Supports Nepali language too</h3>
+                <p class="text-[15px] leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="s2_p">Switch between
+                    English and Nepali to view the calendar in your preferred language.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="flex size-10 items-center justify-center rounded-xl bg-brand dark:bg-brand-dark text-white"><svg
+                        aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><rect
+                        x="2" y="7" width="20" height="5" rx="1"/><path d="M12 21V7"/><path
+                        d="M12 7H8.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Z"/><path
+                        d="M12 7h3.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg></span>
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
+                    data-i18n="s3_h3">Free at its core</h3>
+                <p class="text-[15px] leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="s3_p">The calendar is
+                    free to use. Check the date whenever you need it.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="mx-auto flex max-w-7xl flex-col gap-10 px-6 py-16 sm:gap-12 sm:py-24 lg:flex-row lg:gap-16 lg:px-8">
+    <div class="flex flex-col gap-4 lg:w-100 lg:shrink-0">
+        <h2 class="font-display text-[clamp(34px,3.6vw,52px)] leading-[1.05] font-extrabold tracking-[-0.04em] text-ink dark:text-white ne:leading-[1.3] ne:tracking-normal"
+            data-i18n="faq_h2">Questions, answered</h2>
+        <p class="text-[17px] leading-relaxed text-gray-600 dark:text-gray-300" data-i18n-html="faq_intro">Can’t find
+            what you’re looking for? Reach us through the <a href="https://aaja.saujanthapa.com/support/"
+                                                             class="font-semibold text-brand dark:text-brand-light hover:underline">support
+                page</a>.</p>
+    </div>
+    <dl class="flex min-w-0 flex-1 flex-col">
+
+        <div class="flex flex-col gap-2 border-t border-gray-200 dark:border-white/10 py-6">
+            <dt class="text-[17px] font-semibold" data-i18n="faq0q">Is Aaja free?</dt>
+            <dd class="leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="faq0a">Yes. The calendar is free to
+                download and use. Premium features are available for a one-time payment.
+            </dd>
+        </div>
+
+        <div class="flex flex-col gap-2 border-t border-gray-200 dark:border-white/10 py-6">
+            <dt class="text-[17px] font-semibold" data-i18n="faq1q">Why aren't future years available yet?</dt>
+            <dd class="leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="faq1a">Aaja prioritises accuracy
+                over publishing future calendars too early. New years are added once the Government of Nepal releases
+                the official calendar, so you can rely on accurate dates and events.
+            </dd>
+        </div>
+
+        <div class="flex flex-col gap-2 border-t border-gray-200 dark:border-white/10 py-6">
+            <dt class="text-[17px] font-semibold" data-i18n="faq2q">What do I need to use Aaja?</dt>
+            <dd class="leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="faq2a">An iPhone running iOS 18 or
+                later.
+            </dd>
+        </div>
+
+        <div class="flex flex-col gap-2 border-t border-gray-200 dark:border-white/10 py-6">
+            <dt class="text-[17px] font-semibold" data-i18n="faq3q">Does Aaja show ads?</dt>
+            <dd class="leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="faq3a">No. Aaja is ad-free, and we
+                aim to keep it that way.
+            </dd>
+        </div>
+
+        <div class="flex flex-col gap-2 border-t border-gray-200 dark:border-white/10 py-6">
+            <dt class="text-[17px] font-semibold" data-i18n="faq4q">Spotted a wrong date?</dt>
+            <dd class="leading-relaxed text-gray-600 dark:text-gray-300" data-i18n="faq4a">Let us know through our
+                support page, and we'll check it against the official calendar.
+            </dd>
+        </div>
+
+    </dl>
+</section>
+
+<!-- ============ Download ============ -->
+<section id="download" class="px-6 pb-16 sm:pb-24 lg:px-8">
+    <div class="mx-auto flex max-w-[1216px] flex-col items-center gap-5 rounded-[32px] bg-ink px-6 py-14 sm:py-20 dark:bg-night-2 dark:ring-1 dark:ring-white/10 text-center sm:px-12">
+        <span class="font-display text-[56px] leading-none font-extrabold tracking-[-0.045em] text-cream">Aaja</span>
+        <h2 class="font-display text-[clamp(34px,3.6vw,52px)] leading-[1.05] font-extrabold tracking-[-0.04em] text-white ne:leading-[1.3] ne:tracking-normal"
+            data-i18n="dl_h2">Know what Nepali day is today</h2>
+        <p class="max-w-150 text-lg leading-relaxed text-gray-300" data-i18n="dl_p">Keep your Nepali dates, tithi, and
+            events close wherever you are.</p>
+        <!-- TODO: replace href with Aaja's App Store URL -->
+        <a href="https://apps.apple.com/us/app/aaja/id6832997292"
+           class="mt-2 inline-flex min-h-14 items-center gap-3 rounded-[14px] bg-white px-6 text-gray-900 hover:bg-cream">
+            <svg aria-hidden="true" width="34" height="34"
+                 viewBox="0 0 41.5 51" fill="currentColor">
+                <use href="#apple-logo"></use>
+            </svg>
+            <span class="flex flex-col text-left leading-[1.15]">
+          <span class="text-xs text-gray-700">Download on the</span>
+          <span class="text-lg font-semibold">App Store</span>
+        </span>
+        </a>
+    </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer class="border-t border-gray-100 dark:border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8 lg:px-8">
+        <div class="flex items-center gap-2.5">
+            <span class="font-display text-[22px] leading-none font-extrabold tracking-[-0.04em] text-ink dark:text-white">Aaja</span>
+            <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="copyright">© 2026 Saujan Thapa. All rights reserved.</span>
+        </div>
+        <nav aria-label="Footer" class="flex flex-wrap gap-7">
+            <!-- TODO: point these at your hosted privacy policy and support pages -->
+            <a id="privacy" href="https://aaja.saujanthapa.com/privacy"
+               class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+               data-i18n="privacy">Privacy policy</a>
+            <a id="support" href="https://aaja.saujanthapa.com/support"
+               class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+               data-i18n="support">Support</a>
+        </nav>
+    </div>
+</footer>
+
+<!--
+  Production build (optional, removes the CDN script):
+    1. npm install tailwindcss @tailwindcss/cli
+    2. Move the @theme block above into input.css, after: @import "tailwindcss";
+    3. npx @tailwindcss/cli -i input.css -o styles.css --minify
+    4. Replace the <script> and <style type="text/tailwindcss"> tags with <link rel="stylesheet" href="styles.css">
+       and remove https://cdn.jsdelivr.net from the Content-Security-Policy.
+
+  Upgrading the Tailwind browser build instead:
+    npm view @tailwindcss/browser version              (latest version)
+    curl -sL https://cdn.jsdelivr.net/npm/@tailwindcss/browser@<version>/dist/index.global.js \
+      | openssl dgst -sha384 -binary | openssl base64 -A   (new integrity hash: prefix it with sha384-)
+-->
+<script>
+    /* Language switch: English / नेपाली. Text lives in T below; images use data-src-en / data-src-ne. */
+    (function () {
+        var T = {
+            "en": {
+                "hero_h1": "Aaja, Nepali calendar.",
+                "hero_p1": "A Bikram Sambat calendar based on Nepal's official Panchanga, with dates and events added as they become available.",
+                "hero_p2": "See <b>Tithi</b> at a glance, BS and AD dates side by side, and the views that feels familiar on your iPhone.",
+                "hero_free": "Free · iPhone",
+                "today": "Today",
+                "pill_date": "Tuesday, 22 Mangsir",
+                "bar_bs": "2083 Mangsir 22",
+                "why": "Why Aaja",
+                "feat_h2": "Everything you need from a Nepali calendar. Nothing you don’t.",
+                "feat_p": "Built for Nepalis living in Australia, the US, the UK, the UAE, Qatar, Korea, Japan & Many more — anywhere the wall calendar from home isn’t.",
+                "f1_eyebrow": "01 · YEAR",
+                "f1_h3": "The whole year, at a glance.",
+                "f1_p": "See all twelve months, Baisakh to Chaitra. Nepal publishes its official calendar one year at a time, and Aaja adds each new year once it’s out.",
+                "f1_b1": "The current year & month, always highlighted",
+                "f1_b2": "Tap any month to see its full month",
+                "f2_eyebrow": "02 · MONTH",
+                "f2_h3": "Month view - simple yet detailed.",
+                "f2_p": "Every day carries both its BS, AD date & Tithi, and Saturdays & Holidays stand out the way they do on the wall calendar back home.",
+                "f2_b1": "Familiar wall calendar layout",
+                "f2_b2": "Tap any day to see its full date",
+                "f3_eyebrow": "03 · DAY",
+                "f3_h3": "The day view feels just like home.",
+                "f3_p": "See the tithi and moon phase at a glance, along with the current time in Nepal. View the day, month, year, and weekday, with the AD date right underneath. You can also see the events for the day.",
+                "f3_b1": "BS and AD dates, side by side",
+                "f3_b2": "Tap an \"Today\" to open current date",
+                "f3_b3": "Tap an event to see its details",
+                "f4_eyebrow": "04 · EVENT",
+                "f4_h3": "Each event gets its own page.",
+                "f4_p": "See each event on its own screen, with its date, tithi, and other important details.",
+                "f4_b1": "One event at a time",
+                "f4_b2": "All the details in one place",
+                "s1_h3": "Made for Nepalis abroad",
+                "s1_p": "Whether you’re in Sydney, Doha, or Seoul, your Nepali date is always one tap away.",
+                "s2_h3": "Supports Nepali language too",
+                "s2_p": "Switch between English and Nepali to view the calendar in your preferred language.",
+                "s3_h3": "Free at its core",
+                "s3_p": "The calendar is free to use. Check the date whenever you need it.",
+                "faq_h2": "Questions, answered",
+                "faq0q": "Is Aaja free?",
+                "faq0a": "Yes. The calendar is free to download and use. Premium features are available for a one-time payment.",
+                "faq1q": "Why aren't future years available yet?",
+                "faq1a": "Aaja prioritises accuracy over publishing future calendars too early. New years are added once the Government of Nepal releases the official calendar, so you can rely on accurate dates and events.",
+                "faq2q": "What do I need to use Aaja?",
+                "faq2a": "An iPhone running iOS 18 or later.",
+                "faq3q": "Does Aaja show ads?",
+                "faq3a": "No. Aaja is ad-free, and we aim to keep it that way.",
+                "faq4q": "Spotted a wrong date?",
+                "faq4a": "Let us know through our support page, and we'll check it against the official calendar.",
+                "dl_h2": "Know what Nepali date is today",
+                "dl_p": "Keep your Nepali dates, tithi, and events close wherever you are.",
+                "copyright": "© 2026 Saujan Thapa. All rights reserved.",
+                "privacy": "Privacy policy",
+                "support": "Support",
+                "faq_intro": "Can’t find what you’re looking for? Reach us through the <a href=\"https://aaja.saujanthapa.com/support/\" class=\"font-semibold text-brand dark:text-brand-light hover:underline\">support page</a>.",
+            },
+            "ne": {
+                "hero_h1": "Aaja, नेपाली पात्रो।",
+                "hero_p1": "नेपालको आधिकारिक पञ्चाङ्गमा आधारित विक्रम संवत् पात्रो। मिति र चाडपर्वहरू सार्वजनिक हुनासाथ थपिँदै जान्छन्।",
+                "hero_p2": "<b>तिथि </b>एकै नजरमा, वि.सं. र ई.सं. मिति सँगसँगै, अनि iPhone को क्यालेन्डरजस्तै चिरपरिचित स्वरूप।",
+                "hero_free": "निःशुल्क · iPhone",
+                "today": "आज",
+                "pill_date": "मङ्गलबार, २२ मंसिर",
+                "bar_bs": "२०८३ मंसिर २२",
+                "why": "किन Aaja?",
+                "feat_h2": "नेपाली पात्रोमा चाहिने सबै छ, नचाहिने केही पनि छैन।",
+                "feat_p": "अस्ट्रेलिया, अमेरिका, बेलायत, युएई, कतार, कोरिया, जापान लगायत धेरै देशमा बस्ने नेपालीहरूका लागि — घरको भित्तेपात्रो नपुग्ने जुनसुकै ठाउँमा।",
+                "f1_eyebrow": "०१ · वर्ष",
+                "f1_h3": "बाह्रै महिना, एउटै पानामा।",
+                "f1_p": "बैशाखदेखि चैतसम्म, बाह्रै महिना हेर्नुहोस्। नेपालमा आधिकारिक पात्रो एक पटकमा एक वर्षको मात्र प्रकाशित हुन्छ। नयाँ वर्षको पात्रो सार्वजनिक हुनेबित्तिकै Aaja मा पनि थपिन्छ।",
+                "f1_b1": "चालु वर्ष र महिना, सधैं छुट्टै देखिने",
+                "f1_b2": "पूरा महिना हेर्न जुनसुकै महिनामा थिच्नुहोस्",
+                "f2_eyebrow": "०२ · महिना",
+                "f2_h3": "महिनाको पाना — सरल भए पनि विस्तृत।",
+                "f2_p": "हरेक दिनको वि.सं., ई.सं. मिति र तिथि एकैसाथ, अनि शनिबार र बिदाका दिनहरू घरको भित्तेपात्रोमा जस्तै देखिन्छन्।",
+                "f2_b1": "भित्तेपात्रोजस्तै चिरपरिचित बनावट",
+                "f2_b2": "पूरा मिति हेर्न कुनै पनि दिन थिच्नुहोस्",
+                "f3_eyebrow": "०३ · दिन",
+                "f3_h3": "दिनको पाना, चिरपरिचित र सहज।",
+                "f3_p": "तिथि, चन्द्रमाको चरण र नेपालको अहिलेको समय — सबै एकै नजरमा। दिन, महिना, वर्ष र बार, अनि ठीक तल ई.सं. मिति। त्यस दिनका चाडपर्व पनि यहीँ हेर्न सकिन्छ।",
+                "f3_b1": "वि.सं. र ई.सं. मिति सँगसँगै",
+                "f3_b2": "आजको मिति खोल्न \"आज\" थिच्नुहोस्",
+                "f3_b3": "चाडपर्वमा थिचेर त्यसको विवरण हेर्नुहोस्",
+                "f4_eyebrow": "०४ · कार्यक्रम",
+                "f4_h3": "हरेक चाडपर्वको आफ्नै छुट्टै पाना।",
+                "f4_p": "हरेक चाडपर्व छुट्टै स्क्रिनमा हेर्नुहोस् — मिति, तिथि र अन्य महत्त्वपूर्ण विवरणसहित।",
+                "f4_b1": "एक पटकमा एउटै चाडपर्व",
+                "f4_b2": "सबै विवरण एकै ठाउँमा",
+                "s1_h3": "विदेशमा रहेका नेपालीका लागि",
+                "s1_p": "सिड्नी होस्, दोहा होस् वा सोल — नेपाली मिति सधैं तपाईंसँगै।",
+                "s2_h3": "अङ्ग्रेजी भाषा पनि उपलब्ध",
+                "s2_p": "नेपाली वा अङ्ग्रेजी — पात्रो आफूलाई सजिलो लाग्ने भाषामा हेर्नुहोस्",
+                "s3_h3": "मुख्य सुविधाहरू निःशुल्क",
+                "s3_p": "पात्रो चलाउन कुनै शुल्क लाग्दैन। जतिबेला चाहियो, त्यतिबेला मिति हेर्नुहोस्।",
+                "faq_h2": "प्रायः सोधिने प्रश्नहरू",
+                "faq0q": "के Aaja निःशुल्क छ?",
+                "faq0a": "हो। पात्रो डाउनलोड गर्न र चलाउन निःशुल्क छ। प्रिमियम सुविधाहरू एक पटकको भुक्तानीमा उपलब्ध छन्।",
+                "faq1q": "आगामी वर्षहरूको पात्रो किन अझै छैन?",
+                "faq1a": "हजुरहरूले Aaja मा प्रकाशित तिथि-मितिमा ढुक्कसँग भर पर्न सक्नुहोस् भनेर, हामी नेपाल पञ्चाङ्ग निर्णायक समितिले आधिकारिक पात्रो सार्वजनिक गरेपछि मात्र नयाँ वर्षको पात्रो थप्छौं।",
+                "faq2q": "Aaja चलाउन के चाहिन्छ?",
+                "faq2a": "iOS 18 वा त्यसपछिको भर्सन भएको iPhone।",
+                "faq3q": "के Aaja मा विज्ञापन आउँछ?",
+                "faq3a": "आउँदैन। Aaja विज्ञापनरहित छ, र हामी यसलाई यस्तै राखिराख्ने कोसिस गर्छौं।",
+                "faq4q": "गलत मिति देख्नुभयो?",
+                "faq4a": "हाम्रो सहायता पृष्ठमार्फत जानकारी दिनुहोस्, हामी आधिकारिक पात्रोसँग मिलाएर जाँच गर्नेछौं।",
+                "dl_h2": "आज कति गते, थाहा पाउनुहोस्",
+                "dl_p": "जहाँ भए पनि, नेपाली मिति, तिथि र चाडपर्व सधैं साथमा राख्नुहोस्।",
+                "copyright": "© 2026 Saujan Thapa. सर्वाधिकार सुरक्षित।",
+                "privacy": "गोपनीयता नीति",
+                "support": "सहायता",
+                "faq_intro": "खोजेको कुरा भेटिएन? <a href=\"https://aaja.saujanthapa.com/support/\" class=\"font-semibold text-brand dark:text-brand-light hover:underline\">सहायता पृष्ठ</a> मार्फत हामीलाई सम्पर्क गर्नुहोस्।",
+            }
+        };
+        var DEV = '०१२३४५६७८९';
+
+        function dev(s) {
+            return s.replace(/[0-9]/g, function (d) {
+                return DEV[d];
+            });
+        }
+
+        function each(sel, fn) {
+            Array.prototype.forEach.call(document.querySelectorAll(sel), fn);
+        }
+
+        function setLang(lang) {
+            var d = T[lang] || T.en;
+            document.documentElement.lang = lang;
+            each('[data-i18n]', function (el) {
+                var v = d[el.getAttribute('data-i18n')];
+                if (v != null) el.textContent = v;
+            });
+            each('[data-i18n-html]', function (el) {
+                var v = d[el.getAttribute('data-i18n-html')];
+                if (v != null) el.innerHTML = v;
+            });
+            each('[data-num]', function (el) {
+                var n = el.getAttribute('data-num');
+                el.textContent = lang === 'ne' ? dev(n) : n;
+            });
+            each('img[data-src-' + lang + ']', function (el) {
+                el.src = el.getAttribute('data-src-' + lang);
+            });
+            each('source[data-srcset-' + lang + ']', function (el) {
+                el.srcset = el.getAttribute('data-srcset-' + lang);
+            });
+            each('[data-set-lang]', function (b) {
+                b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+            });
+            try {
+                localStorage.setItem('aaja-lang', lang);
+            } catch (e) {
+            }
+        }
+
+        var saved = null;
+        try {
+            saved = localStorage.getItem('aaja-lang');
+        } catch (e) {
+        }
+        var prefersNe = (navigator.languages || [navigator.language || '']).some(function (l) {
+            return /^ne\b/i.test(l);
+        });
+        setLang(saved === 'en' || saved === 'ne' ? saved : (prefersNe ? 'ne' : 'en'));
+        each('[data-set-lang]', function (b) {
+            b.addEventListener('click', function () {
+                setLang(b.getAttribute('data-set-lang'));
+            });
+        });
+    })();
+</script>
+<script>
+    /* Sticky header: adds data-scrolled once the page moves, for the slimmer, blurred style */
+    (function () {
+        var h = document.getElementById('site-header');
+        function update() { h.toggleAttribute('data-scrolled', window.scrollY > 8); }
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+    })();
+</script>
+</body>
+</html>
